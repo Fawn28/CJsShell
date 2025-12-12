@@ -93,6 +93,8 @@ struct ic_env_s {
     ssize_t abbreviation_capacity;
 
     char* whitespace_marker;  // custom marker used when visualizing spaces
+
+    bool show_line_wrapper;  // optional line wrap continuation (default true)
 };
 
 ic_private char* ic_editline(ic_env_t* env, const char* prompt_text, const char* inline_right_text);

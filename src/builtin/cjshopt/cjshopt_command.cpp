@@ -57,6 +57,7 @@ void print_cjshopt_usage() {
     std::cout << "  generate-rc [--force] [--alt]            Create or overwrite ~/.cjshrc\n";
     std::cout << "  generate-logout [--force] [--alt]        Create or overwrite ~/.cjsh_logout\n";
     std::cout << "  set-history-max <number|default|status> Configure history persistence\n";
+    std::cout << "  wrap-line <on|off|status> Configure line wrap options\n";
     std::cout << "Use 'cjshopt <subcommand> --help' to see usage for a specific subcommand.\n";
 }
 }  // namespace
@@ -128,7 +129,10 @@ int cjshopt_command(const std::vector<std::string>& args) {
                  "  generate-rc [--force] [--alt]            Create or overwrite ~/.cjshrc",
                  "  generate-logout [--force] [--alt]        Create or overwrite ~/.cjsh_logout",
                  "  set-history-max <number|default|status> Configure history persistence",
-
+                 std::string(
+                     "  wrap-line <on|off|status> Configure line wrap options ") +
+                     "(default: enabled)",
+                 "  wrap-line <on|off|status>       Configure wrap-line input (default: enabled)",
              }});
         return 1;
     }
@@ -214,6 +218,9 @@ int cjshopt_command(const std::vector<std::string>& args) {
     }
     if (subcommand == "set-history-max") {
         return set_history_max_command(std::vector<std::string>(args.begin() + 1, args.end()));
+    }
+    if (subcommand == "wrap-line") {
+      return wrap_line_command(std::vector<std::string>(args.begin() + 1, args.end()));
     }
     print_error(
         {ErrorType::INVALID_ARGUMENT,

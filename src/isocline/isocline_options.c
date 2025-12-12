@@ -358,6 +358,15 @@ ic_public bool ic_enable_prompt_cleanup_truncate_multiline(bool enable) {
     return prev;
 }
 
+ic_public void ic_enable_line_wrap_indicator(bool enable) {
+    ic_env_t* env = ic_get_env();
+    env->show_line_wrapper = enable;
+}
+
+ic_public bool ic_line_wrap_indicator_is_enabled(void) {
+    return ic_get_env()->show_line_wrapper;
+}
+
 ic_public bool ic_enable_brace_matching(bool enable) {
     ic_env_t* env = ic_get_env();
     if (env == NULL)

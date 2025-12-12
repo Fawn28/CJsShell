@@ -714,3 +714,31 @@ int prompt_cleanup_truncate_command(const std::vector<std::string>& args) {
 
     return handle_toggle_command(config, args);
 }
+
+int wrap_line_command(const std::vector<std::string>& args) {
+    static const std::vector<std::string> usage_lines = {
+        "Usage: wrap-line <on|off|status>",
+        "Examples:",
+        "  wrap-line on       Enable line wrap/continuation",
+        "  wrap-line off      Disable line wrap/continuation",
+        "  wrap-line status   Show the current setting"
+    };
+
+    static const ToggleCommandConfig config{
+        "wrap-line",
+        usage_lines,
+        []() {
+            return ic_line_wrap_indicator_is_enabled();
+        },
+        [](bool enable) {
+          ic_enable_line_wrap_indicator(enable);
+        },
+        "Wrap line",
+        false,
+        "Add `cjshopt {command} {state}` to your ~/.cjshrc to persist this change.\n",
+
+    };
+
+    return handle_toggle_command(config, args);
+}
+

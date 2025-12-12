@@ -40,3 +40,4 @@ bool has_custom_keybinding(ic_keycode_t key);
 void set_custom_keybinding(ic_keycode_t key, const std::string& command);
 void clear_custom_keybinding(ic_keycode_t key);
 void clear_all_custom_keybindings();
+int wrap_line_command(const std::vector<std::string>& args);

@@ -643,7 +643,11 @@ bool ic_remove_abbreviation(const char* trigger);
 void ic_clear_abbreviations(void);
 
 /// \}
+/// Enable or disable the line wrap/continuation.
+void ic_enable_line_wrap_indicator(bool enable);
 
+/// Return true if the line wrap/continuation is enabled.
+bool ic_line_wrap_indicator_is_enabled(void);
 //--------------------------------------------------------------
 // Key bindings
 //--------------------------------------------------------------
